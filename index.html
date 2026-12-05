@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17152b">
+<title>천상의 인벤으로 점치는 하루운세</title>
+<style>
+:root{--bg:#11101d;--panel:#201d35;--panel2:#292541;--gold:#f3cc75;--text:#f6f2ff;--muted:#bcb5d2;--line:#494263;--pink:#f1a7c5}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#30274b 0,#171426 45%,#0e0d17 100%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.55;padding:22px 14px 40px}
+.wrap{max-width:760px;margin:auto}
+header{text-align:center;padding:20px 12px 24px}
+.eyebrow{color:var(--gold);letter-spacing:.16em;font-size:12px;font-weight:800}
+h1{font-size:clamp(25px,6vw,38px);line-height:1.2;margin:10px 0;color:#ffe5a6;text-shadow:0 2px 18px #b77a4b55}
+header p{color:var(--muted);margin:10px auto 0;max-width:560px}
+.card{background:linear-gradient(145deg,#27233e,#1c1a2e);border:1px solid var(--line);border-radius:18px;padding:19px;margin:14px 0;box-shadow:0 12px 30px #0003}
+.card h2{font-size:19px;margin:0 0 5px;color:var(--gold)}
+.sub{font-size:13px;color:var(--muted);margin:0 0 15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field label{display:block;font-size:13px;color:#d9d2ec;margin-bottom:6px}
+input{width:100%;background:#131222;color:white;border:1px solid #51496c;border-radius:10px;padding:12px;font-size:16px;outline:none}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f3cc7522}
+.actions{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
+button{border:0;border-radius:12px;padding:14px 18px;font-weight:800;font-size:16px;cursor:pointer}
+.primary{background:linear-gradient(135deg,#f6d88d,#d99d50);color:#24192a;flex:1}
+.secondary{background:#39334f;color:#f4eaff;border:1px solid #5b5278}
+.result{display:none}
+.grade{text-align:center;padding:15px 8px 20px}
+.grade .symbol{font-size:42px}
+.grade h2{font-size:26px;color:#ffe4a0;margin:4px 0}
+.scoreline{font-size:14px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+.stat{background:#151326;border:1px solid #403957;border-radius:12px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:22px;color:#ffe3a0}
+.stat span{font-size:12px;color:var(--muted)}
+.detail{border-top:1px solid var(--line);padding:12px 0}
+.detail strong{color:#f5d58e}
+.detail p{margin:4px 0 0;color:#d8d2e6;font-size:14px}
+.quote{background:#151326;border-left:3px solid var(--pink);padding:13px 15px;border-radius:8px;color:#ffe4ef;margin-top:14px}
+footer{text-align:center;color:#8f88a7;font-size:12px;margin:22px 0 0}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.card{padding:15px}.stats{gap:6px}.stat b{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="eyebrow">INVEN DAILY FORTUNE</div>
+ <h1>🔮 천상의 인벤으로<br>점치는 하루운세</h1>
+ <p>오늘 획득한 경험치와 베니, 이니를 입력하고<br>나의 인벤 운세를 확인해 보세요!</p>
+</header>
+
+<section class="card">
+ <h2>🎲 마블 결과</h2><p class="sub">마블에서 획득한 수치를 입력하세요. 출발점은 걸린 횟수만큼 불운 페널티!</p>
+ <div class="grid">
+  <div class="field"><label for="marbleExp">마블 경험치</label><input id="marbleExp" type="number" min="0" step="1" value="0"></div>
+  <div class="field"><label for="marbleBenny">마블 베니</label><input id="marbleBenny" type="number" min="0" step="1" value="0"></div>
+  <div class="field"><label for="marbleIni">마블 이니</label><input id="marbleIni" type="number" min="0" step="1" value="0"></div>
+  <div class="field"><label for="startCount">출발점 횟수 (걸리면 꽝!)</label><input id="startCount" type="number" min="0" step="1" value="0"></div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>🎯 룰렛 결과</h2><p class="sub">하루 3번의 기회! 경험치가 한 번이라도 나오면 큰 행운입니다.</p>
+ <div class="grid">
+  <div class="field"><label for="rouletteExp">룰렛 경험치</label><input id="rouletteExp" type="number" min="0" step="1" value="0"></div>
+  <div class="field"><label for="rouletteIni">룰렛 이니</label><input id="rouletteIni" type="number" min="0" step="1" value="0"></div>
+ </div>
+</section>
+
+<section class="card">
+ <h2>❤️ 구독 · 좋아요 결과</h2><p class="sub">베니와 이니가 랜덤으로 찾아옵니다. 베니가 나오면 더 기분 좋죠!</p>
+ <div class="grid">
+  <div class="field"><label for="likeBenny">획득 베니</label><input id="likeBenny" type="number" min="0" step="1" value="0"></div>
+  <div class="field"><label for="likeIni">획득 이니</label><input id="likeIni" type="number" min="0" step="1" value="0"></div>
+ </div>
+</section>
+
+<div class="actions">
+ <button class="primary" id="fortuneBtn">✨ 오늘의 운세 확인하기</button>
+ <button class="secondary" id="resetBtn" type="button">초기화</button>
+</div>
+
+<section class="card result" id="result" aria-live="polite">
+ <div class="grade">
+  <div class="symbol" id="symbol">🌟</div>
+  <h2 id="grade">오늘의 운세</h2>
+  <div class="scoreline" id="scoreline"></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><b id="totalExp">0</b><span>총 경험치</span></div>
+  <div class="stat"><b id="totalBenny">0</b><span>총 베니</span></div>
+  <div class="stat"><b id="totalIni">0</b><span>총 이니</span></div>
+ </div>
+ <div id="details"></div>
+ <div class="quote" id="closing"></div>
+</section>
+<footer>※ 재미로 즐기는 인벤 하루 운세입니다. 실제 운과는 무관합니다. 오늘도 득템하세요! 🍀</footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const ids = ['marbleExp','marbleBenny','marbleIni','startCount','rouletteExp','rouletteIni','likeBenny','likeIni'];
+const val = id => Math.max(0, Math.floor(Number($(id).value) || 0));
+const fmt = n => n.toLocaleString('ko-KR');
+function calculate(){
+ const [m,b,i,s,re,ri,lb,li] = ids.map(val);
+ let mp = m>=120?8:m>=100?7:m>=80?6:m>=60?5:m>=40?4:m>=20?2:m>0?1:0;
+ let rp = (re>0?5:0)+(ri>=10000?5:ri>=3000?5:ri>0?2:0);
+ let bp = lb>=10?8:lb>=8?7:lb>=6?6:lb>=4?4:lb>=2?3:lb>0?1:0;
+ let ip = li>0?1:0;
+ let bonus = (b>0?1:0)+(i>0?1:0);
+ let penalty = s===0?0:s===1?5:s===2?8:10;
+ let score = mp+rp+bp+ip+bonus-penalty;
+
+ let marbleText = m>=120?'로또 번호 굴리셨나요? 주사위가 이제 주인님을 모십니다!':m>=100?'황금 마블 당첨! 오늘은 자랑글 올려도 무죄입니다.':m>=80?'주사위가 드디어 정신을 차렸습니다.':m>=60?'평타를 넘어선 준수한 수확! 오늘 흐름 좋습니다.':m>=40?'50점 기준 평타권 근처! 다음 판을 기대해 봅시다.':m>=20?'경험치 조금 주고 생색은 제대로 내네요.':m>0?'경험치인가 먼지인가… 그래도 0은 면했습니다.':'경험치 증발! 주사위가 오늘 파업을 선언했습니다.';
+ let startText = s===0?'출발점 회피 성공! 오늘 주사위와 사이가 좋습니다.':s===1?'오늘 운세에 먹구름… 주사위가 당신을 집으로 돌려보냈네요.':s===2?'두 번이나 출발점이라니! 주사위가 아니라 귀가 명령서네요.':'출발점 '+s+'회… 천상의 신도 더 이상 할 말이 없습니다!';
+ let rouletteText = re>0?'경험치 당첨! 룰렛에서 경험치라니, 이건 귀한 장면입니다.':'경험치는 외면했네요. 룰렛이 오늘은 모른 척합니다.';
+ rouletteText += ' '+(ri>=10000?'이니 10,000 이상! 전설급 이니 대박입니다.':ri>=3000?'이니 3,000 이상! 오늘의 지갑이 웃습니다.':ri>0?'이니가 소소하게 들어왔습니다.':'이니도 꽝… 룰렛이 꽤나 냉정하네요.');
+ let bennyText = lb>=10?'베니 폭포! 운영진 호출해야 할 수준입니다.':lb>=8?'이거 버그 아니냐고요? 캡처부터 하세요. 새로고침은 금물!':lb>=6?'이게 기능한다고? 믿기 힘든 베니 획득!':lb>=4?'매우 좋음! 베니가 당신을 편애하네요.':lb>=2?'오, 베니다! 작지만 확실한 행복입니다.':lb>0?'베니가 인사만 하고 쿨하게 떠났습니다.':'베니는 어디 갔을까요? 오늘은 숨바꼭질 중인가 봅니다.';
+ let grade,symbol,closing;
+ if(s>=3){grade='주사위와 절교';symbol='💀';closing='오늘은 주사위와 잠시 거리 두기! 출발점의 저주가 너무 강력합니다. 액땜했다고 생각하고 내일을 노려봅시다.'}
+ else if(s===2){grade='불운의 연속';symbol='🌧️';closing='주사위가 오늘 당신에게 귀가를 권고했습니다. 그래도 내일은 반전의 날이 올 수 있습니다!'}
+ else if(s===1){grade='불운 경보';symbol='⚠️';closing='출발점 한 번에 운세가 흔들렸습니다. 오늘은 무리하지 말고 소소한 행운에 만족해 보세요.'}
+ else if(score>=22){grade='천상계 신의 강림';symbol='👑';closing='천상의 기운이 강림했습니다! 오늘은 인벤의 주인공입니다. 득템과 대박이 함께하길!'}
+ else if(score>=17){grade='역대급 대운';symbol='🌈';closing='운이 제대로 붙었습니다. 오늘만큼은 주사위도 당신 편! 기분 좋게 하루를 즐겨보세요.'}
+ else if(score>=12){grade='대길';symbol='🍀';closing='좋은 기운이 가득합니다. 작은 행운도 놓치지 말고 오늘의 흐름을 이어가세요.'}
+ else if(score>=8){grade='길운';symbol='✨';closing='나쁘지 않은 출발입니다. 차곡차곡 쌓이는 행운을 기대해 봐도 좋겠습니다.'}
+ else if(score>=4){grade='평범한 운세';symbol='🙂';closing='오늘은 무난한 흐름! 대박은 아니어도 평온한 하루면 충분하죠.'}
+ else {grade='액땜 전문의';symbol='🧹';closing='오늘의 운은 잠시 점검이 필요합니다. 나쁜 기운은 여기 두고 가세요. 내일은 분명 달라질 겁니다!'}
+ $('symbol').textContent=symbol;$('grade').textContent=grade;
+ $('scoreline').textContent=`행운 점수 ${score}점 · 기본 점수 ${score+penalty}점 - 출발점 페널티 ${penalty}점`;
+ $('totalExp').textContent=fmt(m+re);$('totalBenny').textContent=fmt(b+lb);$('totalIni').textContent=fmt(i+ri+li);
+ const details=[
+  ['🎲 마블 경험치',`${fmt(m)} EXP · ${marbleText}`],
+  ['🚩 출발점 판정',`${s}회 · ${startText}`],
+  ['🎯 룰렛',`경험치 ${fmt(re)} / 이니 ${fmt(ri)} · ${rouletteText}`],
+  ['❤️ 구독·좋아요',`베니 ${fmt(lb)} / 이니 ${fmt(li)} · ${bennyText}`]
+ ];
+ $('details').innerHTML=details.map(([a,c])=>`<div class="detail"><strong>${a}</strong><p>${c}</p></div>`).join('');
+ $('closing').textContent='🔮 오늘의 총평: '+closing+'  |  오늘의 명언: 점수는 랜덤, 출발점은 재앙, 웃음은 필수!';
+ $('result').style.display='block';
+ $('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('fortuneBtn').addEventListener('click',calculate);
+$('resetBtn').addEventListener('click',()=>{ids.forEach(id=>$(id).value=0);$('result').style.display='none';window.scrollTo({top:0,behavior:'smooth'});});
+</script>
+</body>
+</html>
